@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Neumorphic Authentication</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!--
+        CSS Checkbox
+        இதுதான் Login <-> Signup switch-ஐ control பண்ணும்
+    -->
+    <input type="checkbox" id="flip">
+
+    <main class="page">
+
+        <div class="scene">
+
+            <div class="auth-card">
+
+                <!-- =================================
+                     LOGIN CARD
+                ================================== -->
+
+                <section class="card-face login-card">
+
+                    <div class="content">
+
+                        <!-- Profile Icon -->
+                        <div class="profile-icon">
+                            <div class="person-head"></div>
+                            <div class="person-body"></div>
+                        </div>
+
+                        <h1>Welcome Back</h1>
+
+                        <p class="subtitle">
+                            Login to continue
+                        </p>
+
+
+                        <!-- Email -->
+                        <div class="field">
+
+                            <label for="login-email">
+                                Email Address
+                            </label>
+
+                            <div class="input-box">
+
+                                <span class="input-icon">
+                                    ✉
+                                </span>
+
+                                <input
+                                    type="email"
+                                    id="login-email"
+                                    placeholder="Enter your email"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Password -->
+                        <div class="field">
+
+                            <label for="login-password">
+                                Password
+                            </label>
+
+                            <div class="input-box">
+
+                                <span class="input-icon">
+                                    🔒
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="login-password"
+                                    placeholder="Enter your password"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Remember + Forgot -->
+                        <div class="options">
+
+                            <label class="remember">
+
+                                <input type="checkbox">
+
+                                <span>
+                                    Remember me
+                                </span>
+
+                            </label>
+
+                            <a href="#">
+                                Forgot Password?
+                            </a>
+
+                        </div>
+
+
+                        <!-- Login Button -->
+                        <button class="main-button"
+                                type="button">
+
+                            <span>Login</span>
+
+                            <span class="arrow">
+                                →
+                            </span>
+
+                        </button>
+
+
+                        <!-- Signup Switch -->
+                        <p class="switch-text">
+
+                            Don't have an account?
+
+                            <label for="flip">
+                                Sign Up
+                            </label>
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     SIGNUP CARD
+                ================================== -->
+
+                <section class="card-face signup-card">
+
+                    <div class="content">
+
+                        <!-- Profile Icon -->
+                        <div class="profile-icon small">
+                            <div class="person-head"></div>
+                            <div class="person-body"></div>
+                        </div>
+
+                        <h1>Create Account</h1>
+
+                        <p class="subtitle">
+                            Sign up to get started
+                        </p>
+
+
+                        <!-- Full Name -->
+                        <div class="field">
+
+                            <label for="signup-name">
+                                Full Name
+                            </label>
+
+                            <div class="input-box">
+
+                                <span class="input-icon">
+                                    ●
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="signup-name"
+                                    placeholder="Enter your full name"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Email -->
+                        <div class="field">
+
+                            <label for="signup-email">
+                                Email Address
+                            </label>
+
+                            <div class="input-box">
+
+                                <span class="input-icon">
+                                    ✉
+                                </span>
+
+                                <input
+                                    type="email"
+                                    id="signup-email"
+                                    placeholder="Enter your email"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Password -->
+                        <div class="field">
+
+                            <label for="signup-password">
+                                Password
+                            </label>
+
+                            <div class="input-box">
+
+                                <span class="input-icon">
+                                    🔒
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="signup-password"
+                                    placeholder="Create a password"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Confirm Password -->
+                        <div class="field">
+
+                            <label for="confirm-password">
+                                Confirm Password
+                            </label>
+
+                            <div class="input-box">
+
+                                <span class="input-icon">
+                                    🔒
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="confirm-password"
+                                    placeholder="Confirm your password"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Terms -->
+                        <label class="terms">
+
+                            <input type="checkbox">
+
+                            <span>
+                                I agree to the
+                                <a href="#">
+                                    Terms & Privacy Policy
+                                </a>
+                            </span>
+
+                        </label>
+
+
+                        <!-- Signup Button -->
+                        <button class="main-button"
+                                type="button">
+
+                            <span>
+                                Create Account
+                            </span>
+
+                            <span class="arrow">
+                                →
+                            </span>
+
+                        </button>
+
+
+                        <!-- Login Switch -->
+                        <p class="switch-text">
+
+                            Already have an account?
+
+                            <label for="flip">
+                                Login
+                            </label>
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

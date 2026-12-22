@@ -1,0 +1,63 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #171b4d,
+        #302b78,
+        #4b2385
+    );
+
+    overflow: hidden;
+    position: relative;
+}
+
+.circle{
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+}
+
+.circle-one{
+    width: 240px;
+    height: 240px;
+    background: #6366f1;
+    top: -80px;
+    left: -80px;
+}
+
+.circle-two{
+    width: 320px;
+    height: 320px;
+    background: #c026d3;
+    bottom: -100px;
+    right: -100px;
+}
+
+#flip{
+    display: none;
+
+}
+
+.card-container{
+    width: 400px;
+    height: 500px;
+    position: relative;
+    perspective: 1000px;
+    z-index: 1;
+    
+}
+

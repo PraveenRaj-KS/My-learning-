@@ -1,0 +1,378 @@
+/* ================= BASIC RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ================= BODY ================= */
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #171b4d,
+        #302b78,
+        #4b2385
+    );
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+
+/* ================= BACKGROUND CIRCLES ================= */
+
+.circle {
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(80px);
+
+    z-index: 0;
+}
+
+
+.circle-one {
+    width: 280px;
+    height: 280px;
+
+    background: #6366f1;
+
+    top: -80px;
+    left: -80px;
+}
+
+
+.circle-two {
+    width: 320px;
+    height: 320px;
+
+    background: #c026d3;
+
+    right: -100px;
+    bottom: -100px;
+}
+
+
+/* ================= HIDDEN CHECKBOX ================= */
+
+/*
+   This checkbox controls the flip.
+   It will NOT be visible.
+*/
+
+#flip {
+    display: none;
+}
+
+
+/* ================= CARD CONTAINER ================= */
+
+.card-container {
+    width: 400px;
+    height: 500px;
+
+    position: relative;
+
+    perspective: 1000px;
+
+    z-index: 1;
+}
+
+
+/* ================= COMMON CARD ================= */
+
+.card {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+
+    padding: 40px;
+
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.25);
+
+    color: white;
+
+    backface-visibility: hidden;
+
+    -webkit-backface-visibility: hidden;
+
+    transition: transform 0.8s ease;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* ================= LOGIN CARD ================= */
+
+.login-card {
+    transform: rotateY(0deg);
+}
+
+
+/* ================= SIGNUP CARD ================= */
+
+.signup-card {
+    transform: rotateY(180deg);
+}
+
+
+/* ================= FLIP EFFECT ================= */
+
+/* Login goes to back */
+
+#flip:checked ~ .card-container .login-card {
+    transform: rotateY(-180deg);
+}
+
+
+/* Signup comes to front */
+
+#flip:checked ~ .card-container .signup-card {
+    transform: rotateY(0deg);
+}
+
+
+/* ================= HEADING ================= */
+
+.card h1 {
+    text-align: center;
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+}
+
+
+/* ================= SUBTITLE ================= */
+
+.subtitle {
+    text-align: center;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    margin-bottom: 30px;
+}
+
+
+/* ================= INPUT GROUP ================= */
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+
+/* ================= LABEL ================= */
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* ================= INPUT ================= */
+
+.input-group input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    color: white;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+
+/* Placeholder */
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* Input focus */
+
+.input-group input:focus {
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 0 12px rgba(167, 139, 250, 0.4);
+}
+
+
+/* ================= OPTIONS ================= */
+
+.options {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 5px 0 25px;
+
+    font-size: 13px;
+}
+
+
+/* Remember me */
+
+.remember {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+
+.remember input {
+    accent-color: #8b5cf6;
+}
+
+
+/* Forgot password */
+
+.options a {
+    color: #c4b5fd;
+
+    text-decoration: none;
+}
+
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+
+/* ================= BUTTON ================= */
+
+button {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #a855f7
+    );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(99, 102, 241, 0.45);
+}
+
+
+/* ================= SWITCH TEXT ================= */
+
+.switch-text {
+    text-align: center;
+
+    margin-top: 22px;
+
+    font-size: 14px;
+
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* Sign Up / Login clickable text */
+
+.switch-text label {
+    color: #c4b5fd;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.switch-text label:hover {
+    text-decoration: underline;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 500px) {
+
+    .card-container {
+        width: 90%;
+        height: 500px;
+    }
+
+
+    .card {
+        padding: 30px 25px;
+    }
+
+
+    .card h1 {
+        font-size: 25px;
+    }
+
+
+    .options {
+        font-size: 12px;
+    }
+
+}

@@ -1,0 +1,879 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: #e7e7e7;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   HIDDEN CHECKBOX
+========================================= */
+
+#flip {
+    display: none;
+}
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+.page {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =========================================
+   3D SCENE
+========================================= */
+
+.scene {
+    width: 420px;
+    height: 650px;
+
+    max-width: 100%;
+    max-height: calc(100vh - 40px);
+
+    perspective: 1200px;
+}
+
+
+/* =========================================
+   3D CARD
+========================================= */
+
+.auth-card {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.8s
+        cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+
+/* =========================================
+   LOGIN → SIGNUP FLIP
+========================================= */
+
+#flip:checked ~ .page .auth-card {
+    transform: rotateY(180deg);
+}
+
+
+/* =========================================
+   COMMON CARD FACE
+========================================= */
+
+.card-face {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 35px;
+
+    display: flex;
+    justify-content: center;
+
+    background: #e7e7e7;
+
+    border-radius: 28px;
+
+    box-shadow:
+        18px 18px 35px #c8c8c8,
+        -18px -18px 35px #ffffff;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    /*
+       IMPORTANT:
+       Scroll works if needed,
+       but scrollbar is completely hidden.
+    */
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+
+/* Chrome / Edge / Safari */
+
+.card-face::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+
+/* =========================================
+   LOGIN CARD
+========================================= */
+
+.login-card {
+    transform: rotateY(0deg);
+}
+
+
+/* =========================================
+   SIGNUP CARD
+========================================= */
+
+.signup-card {
+    transform: rotateY(180deg);
+
+    padding: 25px 35px;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.content {
+    width: 100%;
+}
+
+
+/* =========================================
+   PROFILE ICON
+========================================= */
+
+.profile-icon {
+    position: relative;
+
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 22px;
+
+    border-radius: 50%;
+
+    background: #e7e7e7;
+
+    box-shadow:
+        9px 9px 20px #c8c8c8,
+        -9px -9px 20px #ffffff;
+}
+
+
+/* =========================================
+   PERSON HEAD
+========================================= */
+
+.person-head {
+    position: absolute;
+
+    width: 22px;
+    height: 22px;
+
+    top: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: #4f46e5;
+}
+
+
+/* =========================================
+   PERSON BODY
+========================================= */
+
+.person-body {
+    position: absolute;
+
+    width: 43px;
+    height: 23px;
+
+    bottom: 17px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50% 50% 8px 8px;
+
+    background: #4f46e5;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+h1 {
+    text-align: center;
+
+    font-size: 32px;
+    line-height: 1.2;
+
+    color: #263c54;
+
+    margin-bottom: 7px;
+}
+
+
+/* =========================================
+   SUBTITLE
+========================================= */
+
+.subtitle {
+    text-align: center;
+
+    color: #66809d;
+
+    font-size: 17px;
+
+    margin-bottom: 32px;
+}
+
+
+/* =========================================
+   FIELD
+========================================= */
+
+.field {
+    width: 100%;
+
+    margin-bottom: 19px;
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.field label {
+    display: block;
+
+    margin-left: 7px;
+    margin-bottom: 7px;
+
+    color: #58708b;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   INPUT BOX
+========================================= */
+
+.input-box {
+    width: 100%;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 16px;
+
+    border-radius: 16px;
+
+    background: #e7e7e7;
+
+    box-shadow:
+        inset 7px 7px 14px #c9c9c9,
+        inset -7px -7px 14px #ffffff;
+
+    transition: box-shadow 0.2s ease;
+}
+
+
+/* =========================================
+   INPUT FOCUS
+========================================= */
+
+.input-box:focus-within {
+    box-shadow:
+        inset 4px 4px 9px #c9c9c9,
+        inset -4px -4px 9px #ffffff;
+}
+
+
+/* =========================================
+   INPUT ICON
+========================================= */
+
+.input-icon {
+    width: 25px;
+
+    flex-shrink: 0;
+
+    margin-right: 10px;
+
+    text-align: center;
+
+    color: #9eb1c6;
+
+    font-size: 17px;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.input-box input {
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #263c54;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   PLACEHOLDER
+========================================= */
+
+.input-box input::placeholder {
+    color: #9eb1c6;
+
+    opacity: 1;
+}
+
+
+/* =========================================
+   OPTIONS
+========================================= */
+
+.options {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 4px 2px 23px;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   REMEMBER ME
+========================================= */
+
+.remember {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #58708b;
+
+    white-space: nowrap;
+}
+
+
+.remember input {
+    width: 17px;
+    height: 17px;
+
+    accent-color: #4f46e5;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+a {
+    color: #4f46e5;
+
+    text-decoration: none;
+
+    font-weight: 700;
+}
+
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   MAIN BUTTON
+========================================= */
+
+.main-button {
+    width: 100%;
+    height: 60px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 16px;
+
+    background: #e7e7e7;
+
+    color: #4f46e5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        9px 9px 19px #c8c8c8,
+        -9px -9px 19px #ffffff;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================
+   BUTTON HOVER
+========================================= */
+
+.main-button:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   BUTTON CLICK
+========================================= */
+
+.main-button:active {
+    transform: translateY(2px);
+
+    box-shadow:
+        inset 5px 5px 10px #c8c8c8,
+        inset -5px -5px 10px #ffffff;
+}
+
+
+/* =========================================
+   ARROW
+========================================= */
+
+.arrow {
+    font-size: 23px;
+}
+
+
+/* =========================================
+   SWITCH TEXT
+========================================= */
+
+.switch-text {
+    text-align: center;
+
+    margin-top: 23px;
+
+    color: #66809d;
+
+    font-size: 13px;
+}
+
+
+.switch-text label {
+    color: #4f46e5;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    margin-left: 4px;
+}
+
+
+/* =========================================
+   SIGNUP PROFILE
+========================================= */
+
+.signup-card .profile-icon {
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 12px;
+}
+
+
+.signup-card .person-head {
+    width: 18px;
+    height: 18px;
+
+    top: 14px;
+}
+
+
+.signup-card .person-body {
+    width: 34px;
+    height: 18px;
+
+    bottom: 13px;
+}
+
+
+/* =========================================
+   SIGNUP HEADING
+========================================= */
+
+.signup-card h1 {
+    font-size: 27px;
+}
+
+
+.signup-card .subtitle {
+    font-size: 14px;
+
+    margin-bottom: 21px;
+}
+
+
+/* =========================================
+   SIGNUP FIELD
+========================================= */
+
+.signup-card .field {
+    margin-bottom: 11px;
+}
+
+
+.signup-card .field label {
+    font-size: 12px;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   SIGNUP INPUT
+========================================= */
+
+.signup-card .input-box {
+    height: 45px;
+
+    padding: 0 13px;
+
+    border-radius: 13px;
+}
+
+
+.signup-card .input-icon {
+    width: 22px;
+
+    margin-right: 8px;
+
+    font-size: 14px;
+}
+
+
+.signup-card .input-box input {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   TERMS
+========================================= */
+
+.terms {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin: 8px 0 16px;
+
+    color: #66809d;
+
+    font-size: 10px;
+}
+
+
+.terms input {
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    accent-color: #4f46e5;
+}
+
+
+/* =========================================
+   SIGNUP BUTTON
+========================================= */
+
+.signup-card .main-button {
+    height: 50px;
+
+    border-radius: 14px;
+
+    font-size: 14px;
+}
+
+
+.signup-card .arrow {
+    font-size: 20px;
+}
+
+
+/* =========================================
+   SIGNUP SWITCH
+========================================= */
+
+.signup-card .switch-text {
+    margin-top: 14px;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .scene {
+        width: 390px;
+        height: 620px;
+
+        max-width: 100%;
+        max-height: calc(100vh - 30px);
+    }
+
+    .card-face {
+        padding: 30px;
+    }
+
+    .signup-card {
+        padding: 25px 30px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .scene {
+        width: 100%;
+
+        height: min(
+            600px,
+            calc(100vh - 20px)
+        );
+    }
+
+    .card-face {
+        padding: 25px;
+
+        border-radius: 23px;
+    }
+
+    .signup-card {
+        padding: 22px 25px;
+    }
+
+    .profile-icon {
+        width: 75px;
+        height: 75px;
+
+        margin-bottom: 18px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+
+        margin-bottom: 25px;
+    }
+
+    .field {
+        margin-bottom: 16px;
+    }
+
+    .input-box {
+        height: 52px;
+
+        border-radius: 15px;
+    }
+
+    .main-button {
+        height: 56px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .scene {
+        height: calc(100vh - 16px);
+    }
+
+    .card-face {
+        padding: 20px;
+    }
+
+    .signup-card {
+        padding: 18px 20px;
+    }
+
+    .profile-icon {
+        width: 65px;
+        height: 65px;
+
+        margin-bottom: 13px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+
+        margin-bottom: 20px;
+    }
+
+    .field label {
+        font-size: 13px;
+    }
+
+    .input-box {
+        height: 48px;
+    }
+
+    .options {
+        font-size: 10px;
+    }
+
+    .main-button {
+        height: 52px;
+
+        font-size: 15px;
+    }
+
+    .switch-text {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   SHORT SCREEN
+========================================= */
+
+@media (max-height: 650px) and (min-width: 451px) {
+
+    .scene {
+        height: calc(100vh - 20px);
+    }
+
+    .card-face {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .profile-icon {
+        width: 65px;
+        height: 65px;
+
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        margin-bottom: 20px;
+    }
+
+    .field {
+        margin-bottom: 12px;
+    }
+
+    .input-box {
+        height: 48px;
+    }
+
+    .main-button {
+        height: 52px;
+    }
+}

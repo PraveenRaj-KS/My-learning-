@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Glassmorphism Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Circles -->
+    <div class="circle circle-one"></div>
+    <div class="circle circle-two"></div>
+
+    <!-- Hidden Checkbox -->
+    <input type="checkbox" id="flip">
+
+    <!-- Card Container -->
+    <div class="card-container">
+
+        <!-- ================= LOGIN CARD ================= -->
+
+        <div class="card login-card">
+
+            <h1>Welcome Back 👋</h1>
+
+            <p class="subtitle">
+                Login to your account
+            </p>
+             
+            <form>
+
+                <div class="input-group">
+                    <label for="login-email">Email</label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="Enter your email"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Enter your password"
+                    >
+                </div>
+
+
+                <div class="options">
+
+                    <label class="remember">
+                        <input type="checkbox">
+                        <span>Remember me</span>
+                    </label>
+
+                    <a href="#">Forgot password?</a>
+
+                </div>
+
+
+                <button type="submit">
+                    Login
+                </button>
+
+
+                <p class="switch-text">
+                    Don't have an account?
+
+                    <label for="flip">
+                        Sign Up
+                    </label>
+                </p>
+
+            </form>
+
+        </div>
+
+
+        <!-- ================= SIGNUP CARD ================= -->
+
+        <div class="card signup-card">
+
+            <h1>Create Account ✨</h1>
+
+            <p class="subtitle">
+                Create your new account
+            </p>
+
+            <form>
+
+                <div class="input-group">
+                    <label for="name">Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label for="signup-email">Email</label>
+
+                    <input
+                        type="email"
+                        id="signup-email"
+                        placeholder="Enter your email"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+
+                    <input
+                        type="password"
+                        id="signup-password"
+                        placeholder="Create a password"
+                    >
+                </div>
+
+
+                <button type="submit">
+                    Sign Up
+                </button>
+
+
+                <p class="switch-text">
+                    Already have an account?
+
+                    <label for="flip">
+                        Login
+                    </label>
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+    
+</body>
+</html>
+
